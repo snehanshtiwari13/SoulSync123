@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulSync - Your Personal Wellness Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* Variables */
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #3B82F6;
+            --accent: #06B6D4;
+            --background: #ffffff;
+            --foreground: #1f2937;
+            --muted: #f3f4f6;
+            --muted-foreground: #6b7280;
+            --border: #e5e7eb;
+            
+            /* Emotion colors */
+            --joy: #FBC02D;
+            --anxiety: #FF9800;
+            --anger: #F44336;
+            --sadness: #2196F3;
+            --depression: #607D8B;
+            --loneliness: #9C27B0;
+            --fatigue: #795548;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--foreground);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-links button:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            animation: slideInLeft 1s ease-out 0.1s both;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid white;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .phone-mockup:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Mental Companion Section */
+        .companion-section {
+            padding: 6rem 0;
+            background: var(--muted);
+        }
+
+        .companion-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--muted-foreground);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tabs */
+        .tabs {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tabs-list {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-trigger {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-trigger.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);
+            overflow: hidden;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .chat-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            margin-left: 1rem;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: var(--foreground);
+            margin-right: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .message.bot .message-content.joy {
+            background: linear-gradient(to right, rgba(251, 192, 45, 0.2), rgba(139, 195, 74, 0.2));
+            border-color: var(--joy);
+        }
+
+        .message.bot .message-content.anxiety {
+            background: linear-gradient(to right, rgba(255, 152, 0, 0.2), rgba(255, 193, 7, 0.2));
+            border-color: var(--anxiety);
+        }
+
+        .message.bot .message-content.anger {
+            background: linear-gradient(to right, rgba(244, 67, 54, 0.2), rgba(233, 30, 99, 0.2));
+            border-color: var(--anger);
+        }
+
+        .message.bot .message-content.sadness {
+            background: linear-gradient(to right, rgba(33, 150, 243, 0.2), rgba(63, 81, 181, 0.2));
+            border-color: var(--sadness);
+        }
+
+        .message.bot .message-content.depression {
+            background: linear-gradient(to right, rgba(96, 125, 139, 0.2), rgba(158, 158, 158, 0.2));
+            border-color: var(--depression);
+        }
+
+        .message.bot .message-content.loneliness {
+            background: linear-gradient(to right, rgba(156, 39, 176, 0.2), rgba(33, 150, 243, 0.2));
+            border-color: var(--loneliness);
+        }
+
+        .message.bot .message-content.fatigue {
+            background: linear-gradient(to right, rgba(121, 85, 72, 0.2), rgba(158, 158, 158, 0.2));
+            border-color: var(--fatigue);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 1rem 1.5rem;
+            margin-right: 1rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 80px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .send-button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        /* Yoga Section */
+        .yoga-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .emotion-selector {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .emotion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .emotion-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+
+        .emotion-btn.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .yoga-session {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .session-header {
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .session-content {
+            padding: 2rem;
+        }
+
+        .pose-card {
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .pose-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pose-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .difficulty-beginner {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .difficulty-intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty-advanced {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .pose-instructions {
+            margin: 1rem 0;
+        }
+
+        .pose-instructions h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pose-instructions ol,
+        .pose-instructions ul {
+            margin-left: 1.5rem;
+            color: var(--muted-foreground);
+        }
+
+        .pose-instructions li {
+            margin-bottom: 0.25rem;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .start-session-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .start-session-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .exit-btn {
+            background: white;
+            color: var(--foreground);
+            border: 2px solid var(--border);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--foreground);
+        }
+
+        .feature-card p {
+            color: var(--muted-foreground);
+            line-height: 1.8;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ecf0f1;
+        }
+
+        .footer-section button {
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            cursor: pointer;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            text-align: left;
+        }
+
+        .footer-section button:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(-5deg);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .chat-container {
+                margin: 0 1rem;
+                height: 500px;
+            }
+
+            .chat-input-area {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .chat-input {
+                width: 100%;
+            }
+
+            .emotion-buttons {
+                justify-content: center;
+            }
+
+            .control-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                🧠 SoulSync
+            </div>
+            <ul class="nav-links">
+                <li><button onclick="scrollToSection('features')">Features</button></li>
+                <li><button onclick="scrollToSection('companion')">Try Companion</button></li>
+                <li><button onclick="scrollToSection('contact')">Contact</button></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToSection('companion')">Try Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Sync With Your Soul</h1>
+                <div class="hero-tagline">Your AI-Powered Mental Wellness Guardian</div>
+                <p>Discover patterns in your emotional landscape through intelligent voice analysis and behavioral insights. Get proactive support when you need it most, all with complete privacy control.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('companion')">
+                        🚀 Try Mental Companion
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('features')">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <h3>🎤 Voice Journal</h3>
+                        <p>Share your inner world</p>
+                        <div style="margin: 20px 0; font-size: 2rem;">🔄</div>
+                        <p>Find your rhythm</p>
+                        <div style="margin: 20px 0; font-size: 2rem;">💜</div>
+                        <p>Sync with your soul</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental Companion Section -->
+    <section class="companion-section" id="companion">
+        <div class="companion-container">
+            <h2 class="section-title">💜 Mental Companion</h2>
+            <p class="section-subtitle">Share how you're feeling right now, and let our AI companion provide personalized support and wellness suggestions based on your emotional state.</p>
+            
+            <div class="tabs">
+                <div class="tabs-list">
+                    <button class="tab-trigger active" onclick="switchTab('chat')">💬 Chat Companion</button>
+                    <button class="tab-trigger" onclick="switchTab('yoga')">🧘‍♀️ Yoga Therapy</button>
+                </div>
+
+                <!-- Chat Tab -->
+                <div class="tab-content active" id="chat-tab">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3>🧠 SoulSync Companion</h3>
+                            <p>Your mental wellness guide</p>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot">
+                                <div class="message-content">
+                                    Hello! I'm your SoulSync companion. 💜 Share how you're feeling today, and I'll help you find your inner peace.
+                                    <span class="message-time" id="initialTime"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <input 
+                                type="text" 
+                                class="chat-input" 
+                                id="chatInput" 
+                                placeholder="Share how you're feeling..."
+                                maxlength="500"
+                            >
+                            <button class="send-button" id="sendButton" onclick="sendMessage()">Send</button>
+                        </div>
+                        <div style="text-align: center; font-size: 0.85rem; color: var(--muted-foreground); margin-top: 0.5rem;">
+                            💜 Share your authentic feelings - I'm here to support you
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yoga Tab -->
+                <div class="tab-content" id="yoga-tab">
+                    <div class="yoga-container">
+                        <div class="emotion-selector">
+                            <h3 style="margin-bottom: 1rem;">🧘‍♀️ Soul Yoga Companion</h3>
+                            <p style="color: var(--muted-foreground); margin-bottom: 1rem;">Choose your current emotion for personalized yoga guidance</p>
+                            <div class="emotion-buttons">
+                                <button class="emotion-btn active" onclick="selectEmotion('anxiety')">Anxiety</button>
+                                <button class="emotion-btn" onclick="selectEmotion('anger')">Anger</button>
+                                <button class="emotion-btn" onclick="selectEmotion('depression')">Depression</button>
+                                <button class="emotion-btn" onclick="selectEmotion('sadness')">Sadness</button>
+                                <button class="emotion-btn" onclick="selectEmotion('loneliness')">Loneliness</button>
+                                <button class="emotion-btn" onclick="selectEmotion('fatigue')">Fatigue</button>
+                                <button class="emotion-btn" onclick="selectEmotion('joy')">Joy</button>
+                            </div>
+                        </div>
+
+                        <div class="yoga-session" id="yogaSession">
+                            <!-- Yoga content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">Intelligent Soul Connection</h2>
+            <p class="section-subtitle">Advanced AI technology that understands your unique emotional patterns and provides personalized support</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎙️</div>
+                    <h3>Voice Soul Reading</h3>
+                    <p>Advanced voice analysis detects subtle emotional nuances in your daily journals, creating a deep understanding of your inner emotional landscape.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Life Pattern Insights</h3>
+                    <p>Comprehensive analysis of sleep, activity, and emotional rhythms provides a 360-degree view of your wellness journey and personal growth.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Personal Soul Map</h3>
+                    <p>AI learns your unique emotional baseline, creating a personalized map of your mental wellness patterns for accurate change detection.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Proactive Soul Care</h3>
+                    <p>When your patterns shift, receive personalized interventions from gentle mindfulness exercises to connecting with your support circle.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Sacred Privacy</h3>
+                    <p>Your soul's data is precious. End-to-end encryption and local processing ensure your most intimate thoughts remain completely secure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Soul Circle Support</h3>
+                    <p>Seamlessly connect with trusted loved ones or professionals when you need support, while maintaining complete control over your privacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="cta-container">
+            <h2>Begin Your Soul Journey</h2>
+            <p>Join our sacred circle of early adopters and help us create the future of conscious mental wellness. Limited spaces for our private beta community.</p>
+            
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="scrollToSection('companion')">Try Mental Companion</button>
+                <button class="btn-secondary" onclick="scrollToSection('companion')">Start Conversation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🧠 SoulSync</h3>
+                <p>Empowering conscious mental wellness through intelligent technology and spiritual awareness.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Soul Journey</h3>
+                <button onclick="scrollToSection('features')">Features</button>
+                <button onclick="scrollToSection('companion')">Mental Companion</button>
+                <button onclick="scrollToSection('contact')">Contact</button>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Sacred Circle</h3>
+                <button onclick="scrollToSection('about')">Our Mission</button>
+                <button onclick="scrollToSection('careers')">Join Us</button>
+                <button onclick="scrollToSection('press')">Media</button>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Soul Support</h3>
+                <button onclick="scrollToSection('help')">Guidance Center</button>
+                <button onclick="scrollToSection('privacy')">Privacy Promise</button>
+                <button onclick="scrollToSection('terms')">Sacred Terms</button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 SoulSync. All rights reserved. | Crafted with 💜 for conscious wellness</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let isTyping = false;
+        let currentEmotion = 'anxiety';
+        let isSessionActive = false;
+        let currentPoseIndex = 0;
+
+        // Yoga database
+        const yogaDatabase = {
+            anxiety: {
+                title: 'Calming Flow for Anxiety',
+                description: 'Gentle poses to soothe your nervous system and find inner peace.',
+                sessionDuration: '15-20 minutes',
+                color: '#FF9800',
+                poses: [
+                    {
+                        name: "Child's Pose (Balasana)",
+                        duration: '2-3 minutes',
+                        difficulty: 'Beginner',
+                        description: 'A restful pose that calms the mind and releases tension.',
+                        instructions: [
+                            'Kneel on the floor with your knees hip-width apart',
+                            'Sit back on your heels and fold forward',
+                            'Extend your arms in front or rest them by your sides',
+                            'Rest your forehead on the ground',
+                            'Breathe deeply and focus on the present moment'
+                        ],
+                        benefits: ['Calms nervous system', 'Reduces stress', 'Grounds your energy']
+                    },
+                    {
+                        name: 'Cat-Cow Stretch (Marjaryasana-Bitilasana)',
+                        duration: '1-2 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Gentle spinal movement that releases tension and anxiety.',
+                        instructions: [
+                            'Start on hands and knees in tabletop position',
+                            'Inhale, arch your back and lift your chest (Cow)',
+                            'Exhale, round your spine toward the ceiling (Cat)',
+                            'Move slowly and mindfully with your breath',
+                            'Repeat 5-10 times'
+                        ],
+                        benefits: ['Releases spinal tension', 'Connects breath and movement', 'Calms the mind']
+                    },
+                    {
+                        name: 'Legs Up the Wall (Viparita Karani)',
+                        duration: '5-10 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Restorative inversion that activates the relaxation response.',
+                        instructions: [
+                            'Lie on your back near a wall',
+                            'Extend your legs up the wall',
+                            'Rest your arms by your sides, palms up',
+                            'Close your eyes and breathe naturally',
+                            'Stay for 5-10 minutes'
+                        ],
+                        benefits: ['Activates parasympathetic nervous system', 'Reduces anxiety', 'Improves circulation']
+                    }
+                ]
+            },
+            anger: {
+                title: 'Cooling Flow for Anger',
+                description: 'Dynamic poses to release tension and transform anger into positive energy.',
+                sessionDuration: '20-25 minutes',
+                color: '#F44336',
+                poses: [
+                    {
+                        name: 'Downward Facing Dog (Adho Mukha Svanasana)',
+                        duration: '1-2 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Energizing pose that channels anger into strength.',
+                        instructions: [
+                            'Start on hands and knees',
+                            'Tuck your toes and lift your hips up and back',
+                            'Straighten your legs and arms',
+                            'Ground through your hands and feet',
+                            'Breathe deeply for 5-10 breaths'
+                        ],
+                        benefits: ['Releases tension', 'Builds strength', 'Grounds excess energy']
+                    },
+                    {
+                        name: 'Warrior II (Virabhadrasana II)',
+                        duration: '1 minute each side',
+                        difficulty: 'Intermediate',
+                        description: 'Powerful standing pose that transforms anger into focused strength.',
+                        instructions: [
+                            'Stand with feet wide apart',
+                            'Turn right foot out 90 degrees',
+                            'Bend your right knee over your ankle',
+                            'Extend arms parallel to the floor',
+                            'Gaze over your right hand, breathe deeply'
+                        ],
+                        benefits: ['Builds inner strength', 'Improves focus', 'Channels energy positively']
+                    }
+                ]
+            },
+            depression: {
+                title: 'Energizing Flow for Depression',
+                description: 'Gentle heart-opening poses to lift your spirit and restore energy.',
+                sessionDuration: '15-20 minutes',
+                color: '#607D8B',
+                poses: [
+                    {
+                        name: 'Bridge Pose (Setu Bandhasana)',
+                        duration: '1-2 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Gentle backbend that energizes and uplifts the spirit.',
+                        instructions: [
+                            'Lie on your back with knees bent',
+                            'Feet hip-width apart, arms by your sides',
+                            'Press feet down and lift your hips',
+                            'Interlace fingers under your back',
+                            'Breathe deeply, feeling your heart open'
+                        ],
+                        benefits: ['Energizes the body', 'Opens the chest', 'Stimulates thyroid']
+                    }
+                ]
+            },
+            sadness: {
+                title: 'Nurturing Flow for Sadness',
+                description: 'Gentle, supportive poses that honor your feelings while providing comfort.',
+                sessionDuration: '15-20 minutes',
+                color: '#2196F3',
+                poses: [
+                    {
+                        name: 'Supported Child\'s Pose',
+                        duration: '3-5 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Deeply nurturing pose that provides comfort and security.',
+                        instructions: [
+                            'Place a pillow lengthwise between your knees',
+                            'Sit back on your heels and fold forward',
+                            'Rest your torso on the support',
+                            'Turn your head to one side',
+                            'Let your arms relax completely'
+                        ],
+                        benefits: ['Provides emotional comfort', 'Reduces stress', 'Promotes healing']
+                    }
+                ]
+            },
+            loneliness: {
+                title: 'Heart-Opening Flow for Connection',
+                description: 'Poses that open your heart and help you feel connected to yourself and others.',
+                sessionDuration: '15-20 minutes',
+                color: '#9C27B0',
+                poses: [
+                    {
+                        name: 'Fish Pose (Matsyasana)',
+                        duration: '1-2 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Deep heart opener that counters isolation and opens you to love.',
+                        instructions: [
+                            'Lie on your back with legs extended',
+                            'Place hands under your lower back',
+                            'Press forearms down and lift your chest',
+                            'Rest the crown of your head lightly',
+                            'Breathe into your open heart'
+                        ],
+                        benefits: ['Opens heart chakra', 'Counters isolation', 'Promotes self-love']
+                    }
+                ]
+            },
+            fatigue: {
+                title: 'Restorative Flow for Energy',
+                description: 'Gentle, energizing poses that restore vitality without overwhelming tired system.',
+                sessionDuration: '15-20 minutes',
+                color: '#795548',
+                poses: [
+                    {
+                        name: 'Corpse Pose (Savasana)',
+                        duration: '5-10 minutes',
+                        difficulty: 'Beginner',
+                        description: 'Deep rest pose that allows complete restoration.',
+                        instructions: [
+                            'Lie flat on your back',
+                            'Let feet fall naturally apart',
+                            'Arms slightly away from body, palms up',
+                            'Close your eyes and release all effort',
+                            'Rest completely, allowing deep restoration'
+                        ],
+                        benefits: ['Deep rest', 'Nervous system reset', 'Complete restoration']
+                    }
+                ]
+            },
+            joy: {
+                title: 'Celebrating Flow for Joy',
+                description: 'Dynamic poses that express and amplify your positive energy.',
+                sessionDuration: '20-30 minutes',
+                color: '#FBC02D',
+                poses: [
+                    {
+                        name: 'Star Pose (Utthita Tadasana)',
+                        duration: '30 seconds - 1 minute',
+                        difficulty: 'Beginner',
+                        description: 'Expansive pose that radiates joy and positive energy.',
+                        instructions: [
+                            'Stand with feet wide apart',
+                            'Extend arms out to sides at shoulder height',
+                            'Reach through fingertips',
+                            'Lift through the crown of your head',
+                            'Smile and radiate joy outward'
+                        ],
+                        benefits: ['Radiates positive energy', 'Builds confidence', 'Opens the heart']
+                    }
+                ]
+            }
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('initialTime').textContent = getCurrentTime();
+            selectEmotion('anxiety');
+            
+            // Enter key functionality
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !isTyping) {
+                    sendMessage();
+                }
+            });
+        });
+
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function switchTab(tab) {
+            // Update tab triggers
+            const triggers = document.querySelectorAll('.tab-trigger');
+            triggers.forEach(trigger => trigger.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update tab content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message || isTyping) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+            
+            setTypingState(true);
+            
+            setTimeout(() => {
+                const analysis = analyzeEmotion(message);
+                currentEmotion = analysis.emotion;
+                addBotResponse(analysis);
+                
+                setTimeout(() => {
+                    addSuggestions(analysis.suggestions);
+                    setTypingState(false);
+                    
+                    // Auto-switch to yoga tab if user expresses strong emotion
+                    if (analysis.severity === 'high') {
+                        selectEmotion(analysis.emotion);
+                        setTimeout(() => {
+                            switchTab('yoga');
+                            document.querySelector('.tab-trigger:nth-child(2)').classList.add('active');
+                            document.querySelector('.tab-trigger:nth-child(1)').classList.remove('active');
+                        }, 1000);
+                    }
+                }, 1000);
+            }, 1500);
+        }
+
+        function addMessage(content, sender, emotion = null) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = `message-content ${emotion || ''}`;
+            contentDiv.innerHTML = `${content}<span class="message-time">${getCurrentTime()}</span>`;
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addBotResponse(analysis) {
+            addMessage(analysis.response, 'bot', analysis.emotion);
+        }
+
+        function addSuggestions(suggestions) {
+            const suggestionText = `Here are some gentle suggestions to help you:\n\n${suggestions.map((s, i) => `${i + 1}. ${s}`).join('\n')}`;
+            addMessage(suggestionText, 'bot');
+        }
+
+        function setTypingState(typing) {
+            isTyping = typing;
+            const sendButton = document.getElementById('sendButton');
+            const chatInput = document.getElementById('chatInput');
+            
+            sendButton.disabled = typing;
+            chatInput.disabled = typing;
+            
+            if (typing) {
+                showTypingIndicator();
+            } else {
+                hideTypingIndicator();
+            }
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function analyzeEmotion(text) {
+            const lowerText = text.toLowerCase();
+            
+            // Depression indicators
+            if (lowerText.includes('depressed') || lowerText.includes('hopeless') || lowerText.includes('worthless') || 
+                lowerText.includes('suicidal') || lowerText.includes('end it all') || lowerText.includes('no point')) {
+                return {
+                    emotion: 'depression',
+                    severity: 'high',
+                    response: "I hear you, and I want you to know that what you're feeling is valid. You're not alone in this journey. 💜",
+                    suggestions: [
+                        "Take 5 deep breaths - inhale for 4, hold for 4, exhale for 6",
+                        "Step outside for just 2 minutes and feel the air on your skin",
+                        "Listen to a calming meditation or nature sounds",
+                        "Reach out to a trusted friend or family member",
+                        "Consider speaking with a mental health professional"
+                    ]
+                };
+            }
+
+            // Anxiety indicators
+            if (lowerText.includes('anxious') || lowerText.includes('panic') || lowerText.includes('worried') || 
+                lowerText.includes('nervous') || lowerText.includes('overwhelmed') || lowerText.includes('stressed')) {
+                const severity = (lowerText.includes('panic') || lowerText.includes('overwhelmed')) ? 'high' : 'medium';
+                return {
+                    emotion: 'anxiety',
+                    severity,
+                    response: "I can sense your anxiety. Let's work together to find your calm center. 🌸",
+                    suggestions: [
+                        "Try the 5-4-3-2-1 grounding technique: 5 things you see, 4 you hear, 3 you touch, 2 you smell, 1 you taste",
+                        "Practice box breathing: breathe in for 4, hold for 4, out for 4, hold for 4",
+                        "Do some gentle stretching or yoga poses",
+                        "Take a warm shower or bath",
+                        "Write down your worries to externalize them"
+                    ]
+                };
+            }
+
+            // Anger indicators
+            if (lowerText.includes('angry') || lowerText.includes('furious') || lowerText.includes('mad') || 
+                lowerText.includes('rage') || lowerText.includes('frustrated') || lowerText.includes('irritated')) {
+                const severity = (lowerText.includes('furious') || lowerText.includes('rage')) ? 'high' : 'medium';
+                return {
+                    emotion: 'anger',
+                    severity,
+                    response: "Your anger is a valid emotion. Let's channel this energy in a healthy way. 🔥➡️🌱",
+                    suggestions: [
+                        "Take 10 deep breaths and count to 10 slowly",
+                        "Go for a brisk walk or jog to release the energy",
+                        "Do some physical exercise - push-ups, jumping jacks, or dancing",
+                        "Write your feelings in a journal without censoring",
+                        "Punch a pillow or scream into it to release tension safely"
+                    ]
+                };
+            }
+
+            // Sadness indicators
+            if (lowerText.includes('sad') || lowerText.includes('crying') || lowerText.includes('down') || 
+                lowerText.includes('blue') || lowerText.includes('upset') || lowerText.includes('hurt')) {
+                return {
+                    emotion: 'sadness',
+                    severity: 'medium',
+                    response: "It's okay to feel sad. Your emotions are part of your human experience. 🌙💙",
+                    suggestions: [
+                        "Allow yourself to feel - crying can be healing",
+                        "Wrap yourself in a cozy blanket and practice self-compassion",
+                        "Listen to music that resonates with your feelings",
+                        "Do something creative - draw, write, or craft",
+                        "Reach out to someone who cares about you"
+                    ]
+                };
+            }
+
+            // Loneliness indicators
+            if (lowerText.includes('lonely') || lowerText.includes('alone') || lowerText.includes('isolated')) {
+                return {
+                    emotion: 'loneliness',
+                    severity: 'medium',
+                    response: "Feeling lonely is hard, but remember - you are never truly alone. 🤝💜",
+                    suggestions: [
+                        "Video call a friend or family member",
+                        "Join an online community or forum about your interests",
+                        "Volunteer for a cause you care about",
+                        "Take a walk in a public space like a park",
+                        "Practice loving-kindness meditation"
+                    ]
+                };
+            }
+
+            // Happy/positive indicators
+            if (lowerText.includes('happy') || lowerText.includes('good') || lowerText.includes('great') || 
+                lowerText.includes('amazing') || lowerText.includes('excited') || lowerText.includes('grateful')) {
+                return {
+                    emotion: 'joy',
+                    severity: 'low',
+                    response: "I love hearing about your positive energy! Let's amplify this beautiful feeling. ✨😊",
+                    suggestions: [
+                        "Share your joy with someone you care about",
+                        "Practice gratitude by writing down 3 things you're thankful for",
+                        "Do something creative to express your happiness",
+                        "Take a moment to savor this feeling mindfully",
+                        "Plan something fun for later this week"
+                    ]
+                };
+            }
+
+            // Tired/exhausted indicators
+            if (lowerText.includes('tired') || lowerText.includes('exhausted') || lowerText.includes('drained')) {
+                return {
+                    emotion: 'fatigue',
+                    severity: 'medium',
+                    response: "Your body and soul are asking for rest. Honor that need. 😴💤",
+                    suggestions: [
+                        "Take a 10-20 minute power nap if possible",
+                        "Do some gentle stretching or restorative yoga",
+                        "Hydrate with water and have a healthy snack",
+                        "Practice progressive muscle relaxation",
+                        "Go to bed 30 minutes earlier tonight"
+                    ]
+                };
+            }
+
+            // Default response
+            return {
+                emotion: 'neutral',
+                severity: 'low',
+                response: "Thank you for sharing with me. Every feeling you have is valid and important. 🌟",
+                suggestions: [
+                    "Take a moment to breathe deeply and check in with yourself",
+                    "Practice mindfulness for 5 minutes",
+                    "Do something that brings you small joy",
+                    "Go for a peaceful walk in nature",
+                    "Practice gratitude for one thing in your life"
+                ]
+            };
+        }
+
+        // Yoga Functions
+        function selectEmotion(emotion) {
+            currentEmotion = emotion;
+            isSessionActive = false;
+            currentPoseIndex = 0;
+            
+            // Update emotion buttons
+            const buttons = document.querySelectorAll('.emotion-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update yoga session
+            updateYogaSession();
+        }
+
+        function updateYogaSession() {
+            const data = yogaDatabase[currentEmotion];
+            const sessionContainer = document.getElementById('yogaSession');
+            
+            if (!isSessionActive) {
+                sessionContainer.innerHTML = `
+                    <div class="session-header" style="background: ${data.color};">
+                        <h3>${data.title}</h3>
+                        <p>${data.description}</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 1rem; font-size: 0.9rem;">
+                            <span>⏱️ ${data.sessionDuration}</span>
+                            <span>🧘‍♀️ ${data.poses.length} poses</span>
+                        </div>
+                    </div>
+                    <div class="session-content">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <p style="color: var(--muted-foreground); margin-bottom: 1rem;">Ready to begin your healing yoga session?</p>
+                            <button class="start-session-btn" onclick="startYogaSession()">🚀 Start Yoga Session</button>
+                        </div>
+                        <div style="display: grid; gap: 1rem;">
+                            ${data.poses.map((pose, index) => `
+                                <div class="pose-card">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                        <div>
+                                            <div class="pose-title">${pose.name}</div>
+                                            <p style="color: var(--muted-foreground); font-size: 0.9rem;">${pose.description}</p>
+                                        </div>
+                                        <span class="difficulty-badge difficulty-${pose.difficulty.toLowerCase()}">${pose.difficulty}</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2rem; margin-bottom: 1rem; font-size: 0.9rem;">
+                                        <span><strong>⏱️ Duration:</strong> ${pose.duration}</span>
+                                    </div>
+                                    <div>
+                                        <strong>✨ Key Benefits:</strong>
+                                        <ul style="margin-top: 0.5rem; color: var(--muted-foreground); font-size: 0.85rem;">
+                                            ${pose.benefits.slice(0, 2).map(benefit => `<li>${benefit}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                const currentPose = data.poses[currentPoseIndex];
+                sessionContainer.innerHTML = `
+                    <div class="session-header" style="background: ${data.color};">
+                        <h3>Pose ${currentPoseIndex + 1} of ${data.poses.length}</h3>
+                        <p>${data.title}</p>
+                    </div>
+                    <div class="session-content">
+                        <div class="pose-card" style="border-left-color: ${data.color};">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <div>
+                                    <div class="pose-title">🧘‍♀️ ${currentPose.name}</div>
+                                    <p style="color: var(--muted-foreground);">${currentPose.description}</p>
+                                </div>
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <span class="difficulty-badge difficulty-${currentPose.difficulty.toLowerCase()}">${currentPose.difficulty}</span>
+                                    <span style="padding: 0.25rem 0.75rem; background: var(--muted); border-radius: 15px; font-size: 0.75rem;">${currentPose.duration}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="pose-instructions">
+                                <h4>📝 Instructions:</h4>
+                                <ol>
+                                    ${currentPose.instructions.map(instruction => `<li>${instruction}</li>`).join('')}
+                                </ol>
+                            </div>
+
+                            <div class="pose-instructions">
+                                <h4>✨ Benefits:</h4>
+                                <ul>
+                                    ${currentPose.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="control-buttons">
+                                <button class="next-btn" onclick="nextPose()">
+                                    ${currentPoseIndex < data.poses.length - 1 ? 'Next Pose' : 'Complete Session'} ➡️
+                                </button>
+                                <button class="exit-btn" onclick="exitSession()">Exit Session</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function startYogaSession() {
+            isSessionActive = true;
+            currentPoseIndex = 0;
+            updateYogaSession();
+        }
+
+        function nextPose() {
+            const data = yogaDatabase[currentEmotion];
+            if (currentPoseIndex < data.poses.length - 1) {
+                currentPoseIndex++;
+                updateYogaSession();
+            } else {
+                exitSession();
+            }
+        }
+
+        function exitSession() {
+            isSessionActive = false;
+            currentPoseIndex = 0;
+            updateYogaSession();
+        }
+    </script>
+</body>
+</html>
